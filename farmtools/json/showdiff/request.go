@@ -6,10 +6,12 @@ import (
 	"net/http"
 )
 
+// Request compares JSON responses from two HTTP requests.
 type Request struct {
 	Differ
 }
 
+// ShowDiff sends two HTTP requests and returns the diff of their JSON responses.
 func (u *Request) ShowDiff(req1, req2 *http.Request) (string, error) {
 	b1, b2, err := u.readBody(req1, req2)
 	if err != nil {
@@ -19,6 +21,7 @@ func (u *Request) ShowDiff(req1, req2 *http.Request) (string, error) {
 	return u.Compare(b1, b2)
 }
 
+// ShowDiffAndHead sends two HTTP requests and returns the first `line` diff lines.
 func (u *Request) ShowDiffAndHead(req1, req2 *http.Request, line int) (string, error) {
 	b1, b2, err := u.readBody(req1, req2)
 	if err != nil {

@@ -6,6 +6,7 @@ import (
 	"strconv"
 )
 
+// FromAny converts a value to int64 and sets it on the given reflect.Value field.
 func FromAny(fieldRef reflect.Value, from any) error {
 	var err error
 	tempInt := int64(0)
@@ -34,6 +35,7 @@ func FromAny(fieldRef reflect.Value, from any) error {
 	return nil
 }
 
+// FromAnyUint converts a value to uint64 and sets it on the given reflect.Value field.
 func FromAnyUint(fieldRef reflect.Value, from any) error {
 	var err error
 	tempUint := uint64(0)

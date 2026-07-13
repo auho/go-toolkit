@@ -6,6 +6,7 @@ import (
 	"time"
 )
 
+// FromAny converts a value to time.Time and sets it on the given reflect.Value field.
 func FromAny(fieldRef reflect.Value, from any) error {
 	var err error
 

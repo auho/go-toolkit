@@ -11,7 +11,7 @@ func NewMultilineText() *MultilineText {
 	return &MultilineText{}
 }
 
-// CoverAll 覆盖全部内容
+// CoverAll replaces all content with the provided string slices.
 func (m *MultilineText) CoverAll(sss ...[]string) {
 	m.Lock()
 	defer m.Unlock()
@@ -22,9 +22,9 @@ func (m *MultilineText) CoverAll(sss ...[]string) {
 	}
 }
 
-// Print 在第几行打印内容
-// line 从 1 开始
-// return 内容所在行号
+// Print sets the content at the specified line.
+// line is 1-based.
+// Returns the line number where the content was placed.
 func (m *MultilineText) Print(line int, s string) int {
 	m.Lock()
 	defer m.Unlock()
@@ -46,6 +46,7 @@ func (m *MultilineText) Print(line int, s string) int {
 	return line
 }
 
+// PrintNext appends content to the end and returns the line number of the new content.
 func (m *MultilineText) PrintNext(s string) int {
 	m.Lock()
 	defer m.Unlock()
@@ -55,6 +56,7 @@ func (m *MultilineText) PrintNext(s string) int {
 	return len(m.content)
 }
 
+// Content returns a copy of all content lines.
 func (m *MultilineText) Content() []string {
 	m.Lock()
 	defer m.Unlock()

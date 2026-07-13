@@ -5,12 +5,12 @@ import (
 	"net/http"
 )
 
+// Url compares JSON responses from two URLs.
 type Url struct {
 	Differ
 }
 
-// ShowDiff 输出差异
-// url  http url
+// ShowDiff fetches two URLs and returns the diff of their JSON responses.
 func (u *Url) ShowDiff(url1, url2 string) (string, error) {
 	b1, b2, err := u.readBody(url1, url2)
 	if err != nil {
@@ -20,6 +20,7 @@ func (u *Url) ShowDiff(url1, url2 string) (string, error) {
 	return u.Compare(b1, b2)
 }
 
+// ShowDiffAndHead fetches two URLs and returns the first `line` diff lines.
 func (u *Url) ShowDiffAndHead(url1, url2 string, line int) (string, error) {
 	b1, b2, err := u.readBody(url1, url2)
 	if err != nil {

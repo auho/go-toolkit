@@ -6,12 +6,14 @@ import (
 	"strconv"
 )
 
+// Convert transforms an arbitrary Go value into a human-readable string representation.
 func Convert(a any) string {
 	aRef := reflect.ValueOf(a)
 
 	return Format(aRef)
 }
 
+// Format formats a reflect.Value into a human-readable string, dispatching by its Kind.
 func Format(value reflect.Value) string {
 	elemKind := value.Kind()
 

@@ -4,12 +4,15 @@ package arenahelper
 
 import "arena"
 
+// ArenaWrapper wraps an arena.Arena when arenas are enabled.
 type ArenaWrapper *arena.Arena
 
+// NewArenaWrapper creates a new arena.Arena.
 func NewArenaWrapper() ArenaWrapper {
 	return arena.NewArena()
 }
 
+// Free frees the arena and all objects allocated within it.
 func Free(a ArenaWrapper) {
 	if a == nil {
 		return
@@ -17,6 +20,7 @@ func Free(a ArenaWrapper) {
 	(*arena.Arena)(a).Free()
 }
 
+// MakeSlice creates a slice allocated from the arena, falling back to regular allocation if arena is nil.
 func MakeSlice[T any](a ArenaWrapper, l, c int) []T {
 	if a == nil {
 		return make([]T, l, c)
@@ -24,6 +28,7 @@ func MakeSlice[T any](a ArenaWrapper, l, c int) []T {
 	return arena.MakeSlice[T](a, l, c)
 }
 
+// AppendA appends to a slice using arena allocation when possible.
 func AppendA[T any](data []T, v T, a ArenaWrapper) []T {
 	if a == nil {
 		return append(data, v)

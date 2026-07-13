@@ -8,6 +8,8 @@ import (
 	"github.com/fatih/color"
 )
 
+// QuickCheckExpired checks TLS certificate expiration for the given domains.
+// Domains with fewer remaining days than alarmDays are reported as approaching expiration.
 func QuickCheckExpired(domains []string, alarmDays int) {
 
 	var errorDomains []string

@@ -5,18 +5,23 @@ import (
 	"time"
 )
 
+// WithContent sets a dynamic content getter for the refresh loop.
+// When set, the refresh loop calls this function to obtain content instead of using the internal buffer.
 func WithContent(f func() ([]string, error)) func(*Refresh) {
 	return func(r *Refresh) {
 		r.contentGetter = f
 	}
 }
 
+// WithInterval sets the refresh interval. Defaults to 200ms if not set or <= 0.
 func WithInterval(d time.Duration) func(*Refresh) {
 	return func(r *Refresh) {
 		r.intervalDuration = d
 	}
 }
 
+// Refresh manages periodic terminal output with ANSI cursor control.
+// It embeds MultilineText for content management and supports dynamic content via WithContent.
 type Refresh struct {
 	MultilineText
 	isInterval       bool
@@ -28,6 +33,8 @@ type Refresh struct {
 	lastRefreshTime  time.Time
 }
 
+// NewRefresh creates a Refresh with the given options.
+// Default interval is 200ms if not specified or <= 0.
 func NewRefresh(opts ...func(*Refresh)) *Refresh {
 	r := &Refresh{}
 
@@ -47,6 +54,7 @@ func NewRefresh(opts ...func(*Refresh)) *Refresh {
 	return r
 }
 
+// NewRefreshWithCancel creates a Refresh and returns a cancel function that stops the refresh loop.
 func NewRefreshWithCancel(opts ...func(refresh *Refresh)) (*Refresh, func()) {
 	r := NewRefresh(opts...)
 
@@ -55,15 +63,13 @@ func NewRefreshWithCancel(opts ...func(refresh *Refresh)) (*Refresh, func()) {
 	}
 }
 
-// Start 开始刷新输出，定时刷新内容到输出
+// Start begins periodic refresh of content to terminal output.
 func (r *Refresh) Start() {
 	r.interval()
 }
 
-// Stop 结束刷新输出
-// 输出内容
-// 清空内容
-// 停止定时输出
+// Stop terminates the refresh loop.
+// It outputs the final content, clears the buffer, and stops the ticker.
 func (r *Refresh) Stop() {
 	err := r.refresh()
 	if err != nil {
@@ -78,11 +84,14 @@ func (r *Refresh) Stop() {
 	r.ticker.Stop()
 }
 
+// CleanAndStart resets the ticker and starts the refresh loop.
 func (r *Refresh) CleanAndStart() {
 	r.Start()
 	r.ticker.Reset(r.intervalDuration)
 }
 
+// refresh outputs all content lines to the terminal using ANSI escape codes.
+// It handles cursor positioning, content rendering (green text), and clearing residual lines.
 func (r *Refresh) refresh() error {
 	var err error
 	var content []string
@@ -141,6 +150,7 @@ func (r *Refresh) refresh() error {
 	return nil
 }
 
+// interval starts a background goroutine that refreshes content at the configured interval.
 func (r *Refresh) interval() {
 	if r.isInterval {
 		return
@@ -173,6 +183,7 @@ func (r *Refresh) interval() {
 	}()
 }
 
+// flushContent clears the content buffer and resets the cursor position.
 func (r *Refresh) flushContent() {
 	r.Lock()
 	r.content = make([]string, 0)
@@ -180,10 +191,12 @@ func (r *Refresh) flushContent() {
 	r.currentLine = 0
 }
 
+// saveCursorPosition saves the current terminal cursor position.
 func (r *Refresh) saveCursorPosition() {
 	fmt.Printf("%c[s", 0x1B)
 }
 
+// restoreCursorPosition restores the previously saved terminal cursor position.
 func (r *Refresh) restoreCursorPosition() {
 	fmt.Printf("%c[u", 0x1B)
 }

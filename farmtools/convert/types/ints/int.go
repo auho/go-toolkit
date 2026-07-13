@@ -5,6 +5,7 @@ import (
 	"strconv"
 )
 
+// FromAny converts a value of any supported type (int, int8-64, float32, float64, string) to int.
 func FromAny(v any) (int, error) {
 	var err error
 	newV := 0

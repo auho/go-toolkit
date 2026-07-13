@@ -4,9 +4,11 @@ import "github.com/auho/go-toolkit/v3/farmtools/convert/beautify/decode"
 
 var _ decode.Beautifier = (*Json)(nil)
 
+// Json implements Beautifier for JSON-like output (compact, single-line formatting).
 type Json struct {
 }
 
+// NewJsonDecoder creates a new Beautify decoder with JSON-style formatting.
 func NewJsonDecoder() *decode.Beautify {
 	return decode.NewBeautify(&Json{})
 }

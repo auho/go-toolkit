@@ -12,6 +12,8 @@ const boolFalse = "false"
 const boolTrue = "true"
 const unknownType = "__UNKNOWN_TYPE__"
 
+// Beautifier defines formatting rules for converting arbitrary Go values into human-readable strings.
+// Each method controls how a specific type, structural element, or separator is rendered.
 type Beautifier interface {
 	Key(string) string
 
@@ -60,12 +62,14 @@ func NewBeautify(d Beautifier) *Beautify {
 	return b
 }
 
+// Decode formats an arbitrary Go value into a string using the configured Beautifier.
 func (b *Beautify) Decode(a any) string {
 	aRef := reflect.ValueOf(a)
 
 	return b.format(aRef)
 }
 
+// format dispatches the value to the appropriate handler based on its reflect.Kind.
 func (b *Beautify) format(value reflect.Value) string {
 	elemKind := value.Kind()
 
@@ -108,6 +112,7 @@ func (b *Beautify) format(value reflect.Value) string {
 	return s
 }
 
+// slice formats a slice or array value, inserting separators between elements.
 func (b *Beautify) slice(value reflect.Value) string {
 	sep := ""
 	_len := value.Len()
@@ -131,6 +136,7 @@ func (b *Beautify) slice(value reflect.Value) string {
 	return strings.Join(ss, sep)
 }
 
+// maps formats a map value, using the Beautifier's key/value formatting and separators.
 func (b *Beautify) maps(value reflect.Value) string {
 	sep := ""
 	isLiteral := b.isLiteral(value.Type().Elem().Kind())
@@ -160,6 +166,7 @@ func (b *Beautify) maps(value reflect.Value) string {
 	return strings.Join(ss, sep)
 }
 
+// structs formats a struct value, iterating over its exported fields.
 func (b *Beautify) structs(value reflect.Value) string {
 	_filedNum := value.NumField()
 	_valueType := value.Type()
@@ -182,10 +189,12 @@ func (b *Beautify) structs(value reflect.Value) string {
 	return strings.Join(ss, b.decoder.StructSeparator())
 }
 
+// chans formats a channel value as its type name wrapped in angle brackets.
 func (b *Beautify) chans(value reflect.Value) string {
 	return b.decoder.Key(b.symbolType(value.Type().String()))
 }
 
+// format handles nil pointers/interfaces by returning "null", otherwise dereferences and recurses.
 func (b *Beautify) pointer(value reflect.Value) string {
 	if value.IsNil() {
 		//value.Type().Elem().Kind()
@@ -195,6 +204,7 @@ func (b *Beautify) pointer(value reflect.Value) string {
 	}
 }
 
+// interfaces handles interface values, returning "null" for nil interfaces.
 func (b *Beautify) interfaces(value reflect.Value) string {
 	if value.IsNil() {
 		return null
@@ -203,6 +213,7 @@ func (b *Beautify) interfaces(value reflect.Value) string {
 	}
 }
 
+// underlyingKindString resolves a value to its string representation, handling pointers, interfaces, and type symbols.
 func (b *Beautify) underlyingKindString(value reflect.Value) string {
 	_isLiteral := false
 

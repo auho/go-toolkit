@@ -12,14 +12,12 @@ import (
 
 var re = regexp.MustCompile("(?m)^\x1b.+")
 
+// Differ provides JSON diff utilities.
 type Differ struct {
 }
 
-// CompareAndHead 对比不同 json 的差异并截断
-// line 截断前多少行
-//
-// [...] array
-// {...} object
+// CompareAndHead compares two JSON byte slices and returns the first `line` diff lines.
+// Supports both JSON arrays [...] and objects {...}.
 func (d *Differ) CompareAndHead(leftJson, rightJson []byte, line int) (string, error) {
 	s, err := d.Compare(leftJson, rightJson)
 	if err != nil {
@@ -34,10 +32,8 @@ func (d *Differ) CompareAndHead(leftJson, rightJson []byte, line int) (string, e
 	}
 }
 
-// Compare 对比不同 json 的差异
-//
-// [...] array
-// {...} object
+// Compare compares two JSON byte slices and returns the formatted diff.
+// Supports both JSON arrays [...] and objects {...}.
 func (d *Differ) Compare(leftJson, rightJson []byte) (string, error) {
 	var err error
 	var leftAny any

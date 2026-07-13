@@ -4,9 +4,11 @@ import "github.com/auho/go-toolkit/v3/farmtools/convert/beautify/decode"
 
 var _ decode.Beautifier = (*Output)(nil)
 
+// Output implements Beautifier for human-readable output (multi-line, newline-separated).
 type Output struct {
 }
 
+// NewOutputDecoder creates a new Beautify decoder with human-readable output formatting.
 func NewOutputDecoder() *decode.Beautify {
 	return decode.NewBeautify(&Output{})
 }

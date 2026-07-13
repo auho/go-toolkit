@@ -8,8 +8,10 @@ import (
 	"strings"
 )
 
+// ByteSize represents a size in bytes and supports SI and IEC units.
 type ByteSize int64
 
+// Byte is the base unit (1 byte).
 const Byte ByteSize = 1
 
 const (
@@ -68,6 +70,7 @@ var byteSizeRegexp = regexp.MustCompile("^([\\d\\.]+)\\s*([^\\d]*)$")
 
 var errParse = errors.New("could not parse ByteSize")
 
+// Parse parses a string representation of a byte size (e.g. "10MB", "1.5GiB") into ByteSize.
 func Parse(str string) (ByteSize, error) {
 	r := byteSizeRegexp.FindStringSubmatch(strings.TrimSpace(str))
 	if len(r) != 3 {
@@ -94,6 +97,7 @@ func Parse(str string) (ByteSize, error) {
 	return ByteSize(val) * multiplier, nil
 }
 
+// Set parses a string and sets the ByteSize value. Implements the flag.Value interface.
 func (b *ByteSize) Set(value string) error {
 	v, err := Parse(value)
 	if err != nil {
