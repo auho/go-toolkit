@@ -39,9 +39,9 @@ type Beautifier interface {
 
 	StructBegin() string
 	StructEnd() string
-	StructFiled(string) string
+	StructField(string) string
 	StructValue(string) string
-	StructFiledSeparator() string
+	StructFieldSeparator() string
 	StructValueSeparator() string
 	StructSeparator() string
 
@@ -84,7 +84,7 @@ func (b *Beautify) format(value reflect.Value) string {
 	case reflect.Float32:
 		s = b.decoder.Float32Value(strconv.FormatFloat(value.Float(), 'f', -1, 32))
 	case reflect.Float64:
-		s = b.decoder.Float32Value(strconv.FormatFloat(value.Float(), 'f', -1, 64))
+		s = b.decoder.Float64Value(strconv.FormatFloat(value.Float(), 'f', -1, 64))
 	case reflect.Complex64, reflect.Complex128:
 		s = b.decoder.ComplexValue(fmt.Sprintf("%v", value))
 	case reflect.String:
@@ -120,8 +120,10 @@ func (b *Beautify) slice(value reflect.Value) string {
 	ss = append(ss, b.decoder.SliceBegin())
 
 	for i := 0; i < _len; i++ {
-		ss = append(ss, b.format(value.Index(i))+b.decoder.SliceValueSeparator())
-
+		ss = append(ss, b.format(value.Index(i)))
+		if i < _len-1 {
+			ss = append(ss, b.decoder.SliceValueSeparator())
+		}
 	}
 
 	ss = append(ss, b.decoder.SliceEnd())
@@ -136,17 +138,23 @@ func (b *Beautify) maps(value reflect.Value) string {
 		sep = b.decoder.MapSeparator()
 	}
 
-	var ss []string
-	ss = append(ss, b.decoder.MapBegin())
-
+	var entries []string
 	iterator := value.MapRange()
 	for iterator.Next() {
 		k := b.underlyingKindString(iterator.Key())
 		v := b.format(iterator.Value())
 
-		ss = append(ss, b.decoder.MapKey(k)+b.decoder.MapKeySeparator()+b.decoder.MapValue(v)+b.decoder.MapValueSeparator())
+		entries = append(entries, b.decoder.MapKey(k)+b.decoder.MapKeySeparator()+b.decoder.MapValue(v))
 	}
 
+	var ss []string
+	ss = append(ss, b.decoder.MapBegin())
+	for i, entry := range entries {
+		ss = append(ss, entry)
+		if i < len(entries)-1 {
+			ss = append(ss, b.decoder.MapValueSeparator())
+		}
+	}
 	ss = append(ss, b.decoder.MapEnd())
 
 	return strings.Join(ss, sep)
@@ -163,8 +171,10 @@ func (b *Beautify) structs(value reflect.Value) string {
 		fieldElem := value.Field(i)
 		fieldName := _valueType.Field(i).Name
 
-		ss = append(ss, b.decoder.StructFiled(fieldName)+b.decoder.StructFiledSeparator()+b.decoder.StructValue(b.format(fieldElem))+
-			b.decoder.StructValueSeparator())
+		ss = append(ss, b.decoder.StructField(fieldName)+b.decoder.StructFieldSeparator()+b.decoder.StructValue(b.format(fieldElem)))
+		if i < _filedNum-1 {
+			ss = append(ss, b.decoder.StructValueSeparator())
+		}
 	}
 
 	ss = append(ss, b.decoder.StructEnd())
@@ -203,8 +213,13 @@ func (b *Beautify) underlyingKindString(value reflect.Value) string {
 		s = b.format(value)
 		_isLiteral = true
 	case kind == reflect.Pointer:
-		s = b.underlyingKindString(value.Elem())
-		s = b.symbolPointer(s)
+		if value.IsNil() {
+			s = cNull
+			_isLiteral = true
+		} else {
+			s = b.underlyingKindString(value.Elem())
+			s = b.symbolPointer(s)
+		}
 	default:
 		if value.Type().Kind() == reflect.Interface {
 			if value.IsNil() {

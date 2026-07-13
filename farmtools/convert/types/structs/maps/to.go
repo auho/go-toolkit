@@ -56,15 +56,15 @@ func MapStringAnyToStruct(s any, from map[string]any) (err error) {
 		if v, ok := from[fieldName]; ok {
 			switch fieldType {
 			case reflect.Int, reflect.Int64:
-				err = ints.FromAny(fieldRef, v)
+				err = errors.Join(err, ints.FromAny(fieldRef, v))
 			case reflect.Float32, reflect.Float64:
-				err = floats.FromAny(fieldRef, v)
+				err = errors.Join(err, floats.FromAny(fieldRef, v))
 			case reflect.String:
-				err = strings.FromAny(fieldRef, v)
+				err = errors.Join(err, strings.FromAny(fieldRef, v))
 			case reflect.Struct:
-				err = structs.FromAny(fieldRef, v)
+				err = errors.Join(err, structs.FromAny(fieldRef, v))
 			default:
-				err = errors.New(fmt.Sprintf("unknow type %s[%T %v]", fieldType.String(), v, v))
+				err = errors.Join(err, errors.New(fmt.Sprintf("unknown type %s[%T %v]", fieldType.String(), v, v)))
 			}
 		}
 	}

@@ -22,6 +22,7 @@ func QuickCheckExpired(domains []string, alarmDays int) {
 		}
 
 		cert := conn.ConnectionState().PeerCertificates[0]
+		conn.Close()
 
 		color.Black(fmt.Sprintf("Domain: %s, %v\n", domain, cert.Subject))
 		color.Black(fmt.Sprintf("Expired: %s => %s\n", cert.NotBefore.Format(time.DateTime), cert.NotAfter.Format(time.DateTime)))

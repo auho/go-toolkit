@@ -7,7 +7,7 @@ import (
 	strings2 "github.com/auho/go-toolkit/v3/farmtools/convert/types/strings"
 )
 
-func SpiltToSliceString(from string, sep string) ([]string, error) {
+func SplitToSliceString(from string, sep string) ([]string, error) {
 	return spiltToSliceAny(from, sep, func(v any) (string, error) {
 		return strings2.FromAny(v)
 	})

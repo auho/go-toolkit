@@ -5,10 +5,10 @@ import (
 	"testing"
 )
 
-func TestSpiltToSliceString(t *testing.T) {
+func TestSplitToSliceString(t *testing.T) {
 	s := `1,2,3,"4","5",""`
 
-	ss, err := SpiltToSliceString(s, ",")
+	ss, err := SplitToSliceString(s, ",")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -18,8 +18,16 @@ func FromAny(fieldRef reflect.Value, from interface{}) error {
 			loc, _ := time.LoadLocation("Local")
 			nt, _ := time.ParseInLocation(timeLayout, nv, loc)
 			fieldRef.Set(reflect.ValueOf(nt))
-		case int, float32, float64:
-			fieldRef.Set(reflect.ValueOf(time.Unix(0, 0)))
+		case int:
+			fieldRef.Set(reflect.ValueOf(time.Unix(int64(nv), 0)))
+		case int32:
+			fieldRef.Set(reflect.ValueOf(time.Unix(int64(nv), 0)))
+		case int64:
+			fieldRef.Set(reflect.ValueOf(time.Unix(nv, 0)))
+		case float32:
+			fieldRef.Set(reflect.ValueOf(time.Unix(int64(nv), 0)))
+		case float64:
+			fieldRef.Set(reflect.ValueOf(time.Unix(int64(nv), 0)))
 		default:
 			err = errors.New(fmt.Sprintf("convert time.Time error[%T %v]", from, from))
 		}

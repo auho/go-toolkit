@@ -42,6 +42,10 @@ func (d *Differ) Compare(leftJson, rightJson []byte) (string, error) {
 	var leftAny any
 	var difference gojsondiff.Diff
 
+	if len(leftJson) == 0 || len(rightJson) == 0 {
+		return "", fmt.Errorf("empty json")
+	}
+
 	differ := gojsondiff.New()
 
 	if string(leftJson[0]) == "[" {

@@ -99,7 +99,7 @@ func (o *Output) StructEnd() string {
 	return "}"
 }
 
-func (o *Output) StructFiled(s string) string {
+func (o *Output) StructField(s string) string {
 	return o.Key(s)
 }
 
@@ -107,7 +107,7 @@ func (o *Output) StructValue(s string) string {
 	return s
 }
 
-func (o *Output) StructFiledSeparator() string {
+func (o *Output) StructFieldSeparator() string {
 	return ": "
 }
 

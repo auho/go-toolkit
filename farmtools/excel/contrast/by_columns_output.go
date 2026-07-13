@@ -66,12 +66,7 @@ func (o *ByColumnsOutput) build(f *excelize.File) error {
 }
 
 func (o *ByColumnsOutput) buildResult(f *excelize.File, ret ByColumnsResult) error {
-	err := o.buildStyles(f)
-	if err != nil {
-		return fmt.Errorf("buildStyles: %w", err)
-	}
-
-	err = o.buildCatalog(f, ret.catalog)
+	err := o.buildCatalog(f, ret.catalog)
 	if err != nil {
 		return fmt.Errorf("buildCatalog: %w", err)
 	}

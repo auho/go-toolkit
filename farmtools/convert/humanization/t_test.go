@@ -1,4 +1,4 @@
-package hommization
+package humanization
 
 import (
 	"testing"

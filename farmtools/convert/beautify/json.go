@@ -98,7 +98,7 @@ func (j *Json) StructEnd() string {
 	return "}"
 }
 
-func (j *Json) StructFiled(s string) string {
+func (j *Json) StructField(s string) string {
 	return j.Key(s)
 }
 
@@ -106,7 +106,7 @@ func (j *Json) StructValue(s string) string {
 	return s
 }
 
-func (j *Json) StructFiledSeparator() string {
+func (j *Json) StructFieldSeparator() string {
 	return ": "
 }
 

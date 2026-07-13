@@ -13,19 +13,22 @@ type ByteSize int64
 const Byte ByteSize = 1
 
 const (
-	// TODO: fix units - SI and IEC standards swapped.
+	siBase  = 1000
+	iecBase = 1024
+)
 
-	KB = 1024 * Byte
-	MB = 1024 * KB
-	GB = 1024 * MB
-	TB = 1024 * GB
-	PB = 1024 * TB
+const (
+	KB = siBase * Byte
+	MB = siBase * KB
+	GB = siBase * MB
+	TB = siBase * GB
+	PB = siBase * TB
 
-	KiB = 1000 * Byte
-	MiB = 1000 * KiB
-	GiB = 1000 * MiB
-	TiB = 1000 * GiB
-	PiB = 1000 * TiB
+	KiB = iecBase * Byte
+	MiB = iecBase * KiB
+	GiB = iecBase * MiB
+	TiB = iecBase * GiB
+	PiB = iecBase * TiB
 )
 
 var suffixes = []string{"KB", "MB", "GB", "TB", "PB"}
@@ -36,8 +39,8 @@ func (b ByteSize) String() string {
 	}
 	bf := float64(b)
 	for _, s := range suffixes {
-		bf /= 1024.0
-		if bf < 1024 {
+		bf /= float64(siBase)
+		if bf < siBase {
 			return fmt.Sprintf("%.2f %s", bf, s)
 		}
 	}
