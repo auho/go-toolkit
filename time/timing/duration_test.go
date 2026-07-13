@@ -7,7 +7,7 @@ import (
 )
 
 func TestOne(t *testing.T) {
-	d := DefaultDuration
+	d := NewDuration()
 
 	d.Start()
 	d.Begin()
@@ -23,13 +23,13 @@ func TestOne(t *testing.T) {
 
 	fmt.Println(d.StringStartToStop())
 
-	DefaultDuration.Stop()
+	d.Stop()
 
 	fmt.Println(d.StringStartToStop())
 }
 
 func TestStringPretty(t *testing.T) {
-	d := DefaultDuration
+	d := NewDuration()
 	d.Start()
 
 	fmt.Println(d.stringPretty(time.Second * 59))

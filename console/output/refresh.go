@@ -102,6 +102,8 @@ func (r *Refresh) refresh() error {
 		contentLen = len(content)
 	}
 
+	oldCurrentLine := r.currentLine
+
 	if r.currentLine == 0 {
 		for i := 0; i < contentLen; i++ {
 			fmt.Printf("%c[1B\r\n", 0x1B)
@@ -123,6 +125,16 @@ func (r *Refresh) refresh() error {
 	}
 
 	fmt.Printf("%c[1B\r", 0x1B)
+
+	// Clear residual lines when content shrinks
+	if contentLen < oldCurrentLine {
+		residual := oldCurrentLine - contentLen
+		for i := 0; i < residual; i++ {
+			fmt.Printf("%c[K%c[1B", 0x1B, 0x1B)
+		}
+		fmt.Printf("%c[K", 0x1B)
+		fmt.Printf("%c[%dA", 0x1B, residual)
+	}
 
 	r.lastRefreshTime = time.Now()
 

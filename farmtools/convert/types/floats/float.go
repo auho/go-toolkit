@@ -5,7 +5,7 @@ import (
 	"strconv"
 )
 
-func FromAny(v any) float64 {
+func FromAny(v any) (float64, error) {
 	newV := float64(0)
 
 	switch _v := v.(type) {
@@ -18,10 +18,14 @@ func FromAny(v any) float64 {
 	case float64:
 		newV = _v
 	case string:
-		newV, _ = strconv.ParseFloat(_v, 64)
+		var err error
+		newV, err = strconv.ParseFloat(_v, 64)
+		if err != nil {
+			return 0, fmt.Errorf("convert float type error[%T %v]: %w", v, v, err)
+		}
 	default:
-		panic(fmt.Sprintf("convert float type error[%T %v]", v, v))
+		return 0, fmt.Errorf("convert float type error[%T %v]", v, v)
 	}
 
-	return newV
+	return newV, nil
 }

@@ -38,8 +38,13 @@ func underlyingKindString(value reflect.Value) (s string, _isLiteral bool) {
 		s = Format(value)
 		_isLiteral = true
 	case kind == reflect.Pointer:
-		s, _ = underlyingKindString(value.Elem())
-		s = addPointerSymbol(s)
+		if value.IsNil() {
+			s = CNull
+			_isLiteral = true
+		} else {
+			s, _ = underlyingKindString(value.Elem())
+			s = addPointerSymbol(s)
+		}
 	default:
 		if value.Type().Kind() == reflect.Interface {
 			if value.IsNil() {

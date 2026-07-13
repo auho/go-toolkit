@@ -45,8 +45,7 @@ func Format(value reflect.Value) string {
 		s = formatChan(value)
 	case reflect.Pointer:
 		if value.IsNil() {
-			//value.Type().Elem().Kind()
-			s = CObjectEmpty
+			s = CNull
 		} else {
 			s = Format(value.Elem())
 		}

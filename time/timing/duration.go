@@ -5,9 +5,6 @@ import (
 	"time"
 )
 
-// DefaultDuration 默认 Duration
-var DefaultDuration Duration
-
 type Duration struct {
 	startTime time.Time
 	stopTime  time.Time
@@ -91,6 +88,6 @@ func PrettyDuration(d time.Duration) string {
 		h := (int64(seconds) % 86400) / 3600
 		m := (int64(seconds) % 3600) / 60
 
-		return fmt.Sprintf("%d 天 %d 小时 %d 分 ", _d, h, m)
+		return fmt.Sprintf("%d 天 %d 小时 %d 分", _d, h, m)
 	}
 }

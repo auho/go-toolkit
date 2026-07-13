@@ -52,11 +52,16 @@ func MapStringAnyToStruct(s any, from map[string]any) (err error) {
 		fieldRef = sRefElem.Field(i)
 		fieldType = fieldRef.Kind()
 		fieldName = sRefElemType.Field(i).Tag.Get("json")
+		if fieldName == "" {
+			fieldName = sRefElemType.Field(i).Name
+		}
 
 		if v, ok := from[fieldName]; ok {
 			switch fieldType {
-			case reflect.Int, reflect.Int64:
+			case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
 				err = errors.Join(err, ints.FromAny(fieldRef, v))
+			case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+				err = errors.Join(err, ints.FromAnyUint(fieldRef, v))
 			case reflect.Float32, reflect.Float64:
 				err = errors.Join(err, floats.FromAny(fieldRef, v))
 			case reflect.String:
@@ -64,7 +69,7 @@ func MapStringAnyToStruct(s any, from map[string]any) (err error) {
 			case reflect.Struct:
 				err = errors.Join(err, structs.FromAny(fieldRef, v))
 			default:
-				err = errors.Join(err, errors.New(fmt.Sprintf("unknown type %s[%T %v]", fieldType.String(), v, v)))
+				err = errors.Join(err, fmt.Errorf("unknown type %s[%T %v]", fieldType.String(), v, v))
 			}
 		}
 	}

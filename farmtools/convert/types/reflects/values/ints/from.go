@@ -1,7 +1,6 @@
 package ints
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 	"strconv"
@@ -23,7 +22,7 @@ func FromAny(fieldRef reflect.Value, from interface{}) error {
 	case string:
 		tempInt, _ = strconv.ParseInt(tmpVal, 10, 64)
 	default:
-		err = errors.New(fmt.Sprintf("convert int type error[%T %v]", from, from))
+		err = fmt.Errorf("convert int type error[%T %v]", from, from)
 	}
 
 	if err != nil {
@@ -31,6 +30,34 @@ func FromAny(fieldRef reflect.Value, from interface{}) error {
 	}
 
 	fieldRef.SetInt(tempInt)
+
+	return nil
+}
+
+func FromAnyUint(fieldRef reflect.Value, from interface{}) error {
+	var err error
+	tempUint := uint64(0)
+
+	switch tmpVal := from.(type) {
+	case int:
+		tempUint = uint64(tmpVal)
+	case int64:
+		tempUint = uint64(tmpVal)
+	case float32:
+		tempUint = uint64(tmpVal)
+	case float64:
+		tempUint = uint64(tmpVal)
+	case string:
+		tempUint, _ = strconv.ParseUint(tmpVal, 10, 64)
+	default:
+		err = fmt.Errorf("convert uint type error[%T %v]", from, from)
+	}
+
+	if err != nil {
+		return err
+	}
+
+	fieldRef.SetUint(tempUint)
 
 	return nil
 }

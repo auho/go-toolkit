@@ -151,3 +151,61 @@ func TestNewRefreshWithNegativeInterval(t *testing.T) {
 		t.Errorf("expected default interval 200ms for negative input, got %v", r.intervalDuration)
 	}
 }
+
+func TestRefreshContentLineCountChange(t *testing.T) {
+	r := NewRefresh()
+
+	// First refresh with 3 lines of content
+	r.content = []string{"line1", "line2", "line3"}
+	err := r.refresh()
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if r.currentLine != 3 {
+		t.Errorf("expected currentLine 3 after first refresh, got %d", r.currentLine)
+	}
+
+	// Second refresh with 1 line (content shrunk)
+	r.content = []string{"only"}
+	err = r.refresh()
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if r.currentLine != 1 {
+		t.Errorf("expected currentLine 1 after refresh with fewer lines, got %d", r.currentLine)
+	}
+
+	// Third refresh with 0 lines (content cleared)
+	r.content = []string{}
+	err = r.refresh()
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if r.currentLine != 0 {
+		t.Errorf("expected currentLine 0 after refresh with empty content, got %d", r.currentLine)
+	}
+}
+
+func TestRefreshContentLineCountIncrease(t *testing.T) {
+	r := NewRefresh()
+
+	// First refresh with 1 line
+	r.content = []string{"start"}
+	err := r.refresh()
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if r.currentLine != 1 {
+		t.Errorf("expected currentLine 1 after first refresh, got %d", r.currentLine)
+	}
+
+	// Second refresh with 5 lines (content grew)
+	r.content = []string{"a", "b", "c", "d", "e"}
+	err = r.refresh()
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if r.currentLine != 5 {
+		t.Errorf("expected currentLine 5 after refresh with more lines, got %d", r.currentLine)
+	}
+}
