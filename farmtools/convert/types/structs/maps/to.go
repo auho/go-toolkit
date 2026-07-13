@@ -17,7 +17,7 @@ import (
 func MapStringAnyToStruct(s any, from map[string]any) (err error) {
 	defer func() {
 		if r := recover(); r != nil {
-			err = errors.New(fmt.Sprintf("%s", r))
+			err = fmt.Errorf("%s", r)
 		}
 	}()
 
@@ -44,7 +44,7 @@ func MapStringAnyToStruct(s any, from map[string]any) (err error) {
 
 	defer func() {
 		if r := recover(); r != nil {
-			err = errors.New(fmt.Sprintf("[%s] %s", fieldName, r))
+			err = fmt.Errorf("[%s] %s", fieldName, r)
 		}
 	}()
 

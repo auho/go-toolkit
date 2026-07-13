@@ -46,8 +46,8 @@ type structType struct {
 }
 
 type interfaceStruct struct {
-	notNil interface{}
-	isNIl  interface{}
+	notNil any
+	isNIl  any
 }
 
 // string
@@ -78,8 +78,8 @@ var _mapMultiPtr3 = map[anyMultiPtr3]anyMultiPtr3{_anyMultiPtr3: _anyMultiPtr3, 
 var _mapMultiPtr4 = map[anyMultiPtr4]anyMultiPtr4{_anyMultiPtr4: _anyMultiPtr4, _anyMultiPtr4: _anyMultiPtr4}
 var _mapMultiPtr5 = map[anyMultiPtr5]anyMultiPtr5{_anyMultiPtr5: _anyMultiPtr5, _anyMultiPtr5: _anyMultiPtr5}
 
-var _mapAnyNil = map[interface{}]interface{}{nil: nil}
-var _mapAny = map[interface{}]interface{}{_anyMultiPtr1: _anyMultiPtr2}
+var _mapAnyNil = map[any]any{nil: nil}
+var _mapAny = map[any]any{_anyMultiPtr1: _anyMultiPtr2}
 
 // interface
 type anyMultiPtr1 = *structType

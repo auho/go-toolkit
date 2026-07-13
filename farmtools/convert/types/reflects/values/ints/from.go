@@ -6,7 +6,7 @@ import (
 	"strconv"
 )
 
-func FromAny(fieldRef reflect.Value, from interface{}) error {
+func FromAny(fieldRef reflect.Value, from any) error {
 	var err error
 	tempInt := int64(0)
 
@@ -34,7 +34,7 @@ func FromAny(fieldRef reflect.Value, from interface{}) error {
 	return nil
 }
 
-func FromAnyUint(fieldRef reflect.Value, from interface{}) error {
+func FromAnyUint(fieldRef reflect.Value, from any) error {
 	var err error
 	tempUint := uint64(0)
 

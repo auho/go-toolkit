@@ -14,7 +14,7 @@ func Benchmark_slice(b *testing.B) {
 
 func _testSlice(t *testing.T, b *testing.B) {
 	type args struct {
-		value interface{}
+		value any
 	}
 
 	tests := []struct {

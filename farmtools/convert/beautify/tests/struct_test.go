@@ -14,7 +14,7 @@ func Benchmark_struct(b *testing.B) {
 
 func _testStruct(t *testing.T, b *testing.B) {
 	type args struct {
-		value interface{}
+		value any
 	}
 
 	tests := []struct {

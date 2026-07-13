@@ -4,10 +4,10 @@ import (
 	"reflect"
 )
 
-const CNull = "null"
-const CObjectEmpty = "{}"
-const CBoolFalse = "false"
-const cBoolTrue = "true"
+const null = "null"
+const objectEmpty = "{}"
+const boolFalse = "false"
+const boolTrue = "true"
 
 func isNumeric(kind reflect.Kind) bool {
 	return (kind >= reflect.Int && kind <= reflect.Uint64) || (kind >= reflect.Float32 && kind <= reflect.Complex128)

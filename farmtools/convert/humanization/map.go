@@ -39,7 +39,7 @@ func underlyingKindString(value reflect.Value) (s string, _isLiteral bool) {
 		_isLiteral = true
 	case kind == reflect.Pointer:
 		if value.IsNil() {
-			s = CNull
+			s = null
 			_isLiteral = true
 		} else {
 			s, _ = underlyingKindString(value.Elem())
@@ -48,7 +48,7 @@ func underlyingKindString(value reflect.Value) (s string, _isLiteral bool) {
 	default:
 		if value.Type().Kind() == reflect.Interface {
 			if value.IsNil() {
-				s = CNull
+				s = null
 				_isLiteral = true
 			} else {
 				s = value.Kind().String()

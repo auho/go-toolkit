@@ -8,7 +8,7 @@ type Json struct {
 }
 
 func NewJsonDecoder() *decode.Beautify {
-	return decode.NewDecode(&Json{})
+	return decode.NewBeautify(&Json{})
 }
 
 func (j *Json) Key(s string) string {

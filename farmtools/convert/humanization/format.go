@@ -19,9 +19,9 @@ func Format(value reflect.Value) string {
 	switch elemKind {
 	case reflect.Bool:
 		if value.Bool() {
-			s = cBoolTrue
+			s = boolTrue
 		} else {
-			s = CBoolFalse
+			s = boolFalse
 		}
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
 		s = strconv.FormatInt(value.Int(), 10)
@@ -45,13 +45,13 @@ func Format(value reflect.Value) string {
 		s = formatChan(value)
 	case reflect.Pointer:
 		if value.IsNil() {
-			s = CNull
+			s = null
 		} else {
 			s = Format(value.Elem())
 		}
 	case reflect.Interface:
 		if value.IsNil() {
-			s = CNull
+			s = null
 		} else {
 			s = Format(value.Elem())
 		}

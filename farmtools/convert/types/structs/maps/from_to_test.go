@@ -13,7 +13,7 @@ type redisMap struct {
 }
 
 var err error
-var s map[string]interface{}
+var s map[string]any
 var rm = redisMap{
 	Int:     1,
 	Int64:   2,
@@ -48,25 +48,25 @@ func Test_from(t *testing.T) {
 
 // error type
 func Test_error(t *testing.T) {
-	_i := 2
-	s, err = MapStringAnyFromStruct(_i)
+	i := 2
+	s, err = MapStringAnyFromStruct(i)
 	if err == nil {
-		t.Fatal("error type _i")
+		t.Fatal("error type i")
 	}
 
-	s, err = MapStringAnyFromStruct(&_i)
+	s, err = MapStringAnyFromStruct(&i)
 	if err == nil {
-		t.Fatal("error type &_i")
+		t.Fatal("error type &i")
 	}
 
-	var _i1 interface{} = 2
-	s, err = MapStringAnyFromStruct(_i1)
+	var i1 any = 2
+	s, err = MapStringAnyFromStruct(i1)
 	if err == nil {
-		t.Fatal("error type _i1")
+		t.Fatal("error type i1")
 	}
 
-	s, err = MapStringAnyFromStruct(&_i1)
+	s, err = MapStringAnyFromStruct(&i1)
 	if err == nil {
-		t.Fatal("error type &_i1")
+		t.Fatal("error type &i1")
 	}
 }

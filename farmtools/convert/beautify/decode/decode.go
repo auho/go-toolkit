@@ -7,10 +7,10 @@ import (
 	"strings"
 )
 
-const cNull = "null"
-const cBoolFalse = "false"
-const cBoolTrue = "true"
-const cUnknownType = "__UNKNOWN_TYPE__"
+const null = "null"
+const boolFalse = "false"
+const boolTrue = "true"
+const unknownType = "__UNKNOWN_TYPE__"
 
 type Beautifier interface {
 	Key(string) string
@@ -52,7 +52,7 @@ type Beautify struct {
 	decoder Beautifier
 }
 
-func NewDecode(d Beautifier) *Beautify {
+func NewBeautify(d Beautifier) *Beautify {
 	b := &Beautify{
 		decoder: d,
 	}
@@ -73,9 +73,9 @@ func (b *Beautify) format(value reflect.Value) string {
 	switch elemKind {
 	case reflect.Bool:
 		if value.Bool() {
-			s = cBoolTrue
+			s = boolTrue
 		} else {
-			s = cBoolFalse
+			s = boolFalse
 		}
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
 		s = b.decoder.IntValue(strconv.FormatInt(value.Int(), 10))
@@ -102,7 +102,7 @@ func (b *Beautify) format(value reflect.Value) string {
 	case reflect.Interface:
 		s = b.interfaces(value)
 	default:
-		s = cUnknownType
+		s = unknownType
 	}
 
 	return s
@@ -189,7 +189,7 @@ func (b *Beautify) chans(value reflect.Value) string {
 func (b *Beautify) pointer(value reflect.Value) string {
 	if value.IsNil() {
 		//value.Type().Elem().Kind()
-		return cNull
+		return null
 	} else {
 		return b.format(value.Elem())
 	}
@@ -197,7 +197,7 @@ func (b *Beautify) pointer(value reflect.Value) string {
 
 func (b *Beautify) interfaces(value reflect.Value) string {
 	if value.IsNil() {
-		return cNull
+		return null
 	} else {
 		return b.format(value.Elem())
 	}
@@ -214,7 +214,7 @@ func (b *Beautify) underlyingKindString(value reflect.Value) string {
 		_isLiteral = true
 	case kind == reflect.Pointer:
 		if value.IsNil() {
-			s = cNull
+			s = null
 			_isLiteral = true
 		} else {
 			s = b.underlyingKindString(value.Elem())
@@ -223,7 +223,7 @@ func (b *Beautify) underlyingKindString(value reflect.Value) string {
 	default:
 		if value.Type().Kind() == reflect.Interface {
 			if value.IsNil() {
-				s = cNull
+				s = null
 				_isLiteral = true
 			} else {
 				s = value.Kind().String()

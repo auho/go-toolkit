@@ -8,7 +8,7 @@ type Output struct {
 }
 
 func NewOutputDecoder() *decode.Beautify {
-	return decode.NewDecode(&Output{})
+	return decode.NewBeautify(&Output{})
 }
 
 func (o *Output) Key(s string) string {

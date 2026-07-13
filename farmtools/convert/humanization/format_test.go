@@ -18,11 +18,11 @@ func _testFormat(t *testing.T, b *testing.B) {
 		value reflect.Value
 	}
 
-	var structAnyEmpty interface{} = _structEmpty
-	var structAny interface{} = _struct
-	var structPtrAnyNil interface{} = (*structType)(nil)
-	var structPtrAnyEmpty interface{} = &_structEmpty
-	var structPtrAny interface{} = &_struct
+	var structAnyEmpty any = _structEmpty
+	var structAny any = _struct
+	var structPtrAnyNil any = (*structType)(nil)
+	var structPtrAnyEmpty any = &_structEmpty
+	var structPtrAny any = &_struct
 
 	tests := []struct {
 		name string

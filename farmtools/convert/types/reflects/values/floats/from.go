@@ -1,13 +1,12 @@
 package floats
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 	"strconv"
 )
 
-func FromAny(fieldRef reflect.Value, from interface{}) error {
+func FromAny(fieldRef reflect.Value, from any) error {
 	var err error
 
 	tempFloat := float64(0)
@@ -24,7 +23,7 @@ func FromAny(fieldRef reflect.Value, from interface{}) error {
 	case string:
 		tempFloat, _ = strconv.ParseFloat(tmpVal, 64)
 	default:
-		err = errors.New(fmt.Sprintf("convert float type error[%T %v]", from, from))
+		err = fmt.Errorf("convert float type error[%T %v]", from, from)
 	}
 
 	if err != nil {

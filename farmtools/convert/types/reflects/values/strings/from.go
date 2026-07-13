@@ -1,13 +1,12 @@
 package strings
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 	"strconv"
 )
 
-func FromAny(fieldRef reflect.Value, from interface{}) error {
+func FromAny(fieldRef reflect.Value, from any) error {
 	var err error
 	tempString := ""
 
@@ -18,7 +17,7 @@ func FromAny(fieldRef reflect.Value, from interface{}) error {
 		case float64:
 			tempString = strconv.FormatFloat(tmpVal, 'f', -1, 64)
 		default:
-			err = errors.New(fmt.Sprintf("convert string type error[%T %v]", from, from))
+			err = fmt.Errorf("convert string type error[%T %v]", from, from)
 		}
 
 		if err != nil {

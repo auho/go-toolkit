@@ -27,13 +27,13 @@ func jsonToSliceAny[E string | int](from string, valueHandler func(v any) (E, er
 	}
 
 	var nm []E
-	for _, _m := range m {
-		_s, err1 := valueHandler(_m)
+	for _, item := range m {
+		s, err1 := valueHandler(item)
 		if err1 != nil {
 			return nm, err1
 		}
 
-		nm = append(nm, _s)
+		nm = append(nm, s)
 	}
 
 	return nm, nil

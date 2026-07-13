@@ -1,13 +1,12 @@
 package structs
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 	"time"
 )
 
-func FromAny(fieldRef reflect.Value, from interface{}) error {
+func FromAny(fieldRef reflect.Value, from any) error {
 	var err error
 
 	switch fieldRef.Interface().(type) {
@@ -29,11 +28,11 @@ func FromAny(fieldRef reflect.Value, from interface{}) error {
 		case float64:
 			fieldRef.Set(reflect.ValueOf(time.Unix(int64(nv), 0)))
 		default:
-			err = errors.New(fmt.Sprintf("convert time.Time error[%T %v]", from, from))
+			err = fmt.Errorf("convert time.Time error[%T %v]", from, from)
 		}
 
 	default:
-		err = errors.New(fmt.Sprintf("convert struct type error[%T %v]", from, from))
+		err = fmt.Errorf("convert struct type error[%T %v]", from, from)
 	}
 
 	return err

@@ -7,10 +7,10 @@ import (
 )
 
 // MapStringAnyFromStruct convert struct to string any map
-func MapStringAnyFromStruct(s interface{}) (m map[string]any, err error) {
+func MapStringAnyFromStruct(s any) (m map[string]any, err error) {
 	defer func() {
 		if r := recover(); r != nil {
-			err = errors.New(fmt.Sprintf("%s", r))
+			err = fmt.Errorf("%s", r)
 		}
 	}()
 
@@ -40,7 +40,7 @@ func MapStringAnyFromStruct(s interface{}) (m map[string]any, err error) {
 	sRefElemType = sRefElem.Type()
 	fieldNum = sRefElem.NumField()
 
-	m = make(map[string]interface{})
+	m = make(map[string]any)
 
 	for i := 0; i < fieldNum; i++ {
 		fieldRef := sRefElem.Field(i)

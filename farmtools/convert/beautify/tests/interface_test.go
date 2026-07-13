@@ -18,7 +18,7 @@ func _testInterface(t *testing.T, b *testing.B) {
 	_anyMultiPtr3 = &_anyMultiPtr2
 
 	type args struct {
-		value interface{}
+		value any
 	}
 
 	tests := []struct {
@@ -32,25 +32,25 @@ func _testInterface(t *testing.T, b *testing.B) {
 
 		{"interface with slice", args{interfaceStruct{_sliceInt, nil}}, ""},
 		{"interface with slice 1", args{reflect.ValueOf(struct {
-			sliceInt      interface{}
-			sliceSliceInt interface{}
+			sliceInt      any
+			sliceSliceInt any
 		}{_sliceInt, [][]int{_sliceInt}})}, ""},
 
 		{"interface map", args{interfaceStruct{_mapInt, nil}}, ""},
 		{"interface map 1", args{reflect.ValueOf(struct {
-			mapIntInt       interface{}
-			mapIntMapIntInt interface{}
+			mapIntInt       any
+			mapIntMapIntInt any
 		}{_mapInt, map[int]map[int]int{1: _mapInt}})}, ""},
 
 		{"interface struct pointer", args{interfaceStruct{(*structType)(nil), nil}}, ""},
 		{"interface struct pointer 1", args{interfaceStruct{(anyMultiPtr3)(nil), nil}}, ""},
 		{"interface struct pointer 2", args{&struct {
-			interfaceStruct        interface{}
-			interfaceMultiPointer1 interface{}
-			interfaceMultiPointer2 interface{}
-			interfaceMultiPointer3 interface{}
-			interfaceMultiPointer4 interface{}
-			interfaceMultiPointer5 interface{}
+			interfaceStruct        any
+			interfaceMultiPointer1 any
+			interfaceMultiPointer2 any
+			interfaceMultiPointer3 any
+			interfaceMultiPointer4 any
+			interfaceMultiPointer5 any
 		}{_struct, _anyMultiPtr1, _anyMultiPtr2, _anyMultiPtr3, _anyMultiPtr4, _anyMultiPtr5}}, ""},
 	}
 

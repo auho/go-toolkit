@@ -14,7 +14,7 @@ func Benchmark_map(b *testing.B) {
 
 func _testMap(t *testing.T, b *testing.B) {
 	type args struct {
-		value interface{}
+		value any
 	}
 
 	tests := []struct {

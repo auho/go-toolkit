@@ -1,7 +1,6 @@
 package ints
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 )
@@ -35,7 +34,7 @@ func FromAny(v any) (int, error) {
 			err = fmt.Errorf("convert string to int error %w", err)
 		}
 	default:
-		err = errors.New(fmt.Sprintf("convert int type error[%T %v]", v, v))
+		err = fmt.Errorf("convert int type error[%T %v]", v, v)
 	}
 
 	return newV, err

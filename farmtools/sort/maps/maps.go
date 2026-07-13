@@ -7,47 +7,47 @@ import (
 )
 
 func newSortByKey[KT sort.KeyEntity, VT sort.ValEntity](x map[KT]VT, sortedOrder string) []KT {
-	var _ks []KT
+	var keys []KT
 
-	for _k := range x {
-		_ks = append(_ks, _k)
+	for k := range x {
+		keys = append(keys, k)
 	}
 
-	sort2.SliceStable(_ks, func(i, j int) bool {
+	sort2.SliceStable(keys, func(i, j int) bool {
 		if sortedOrder == sort.SortedOrderAsc {
-			return _ks[i] < _ks[j]
+			return keys[i] < keys[j]
 		} else {
-			return _ks[i] > _ks[j]
+			return keys[i] > keys[j]
 		}
 	})
 
-	return _ks
+	return keys
 }
 
 func newSortByValue[KT sort.KeyEntity, VT sort.ValEntity](x map[KT]VT, val func(key KT) VT, sortedOrder string) ([]KT, []VT) {
-	var _ks []KT
-	_vs := make(map[KT]VT)
+	var keys []KT
+	vals := make(map[KT]VT)
 
-	for _k := range x {
-		_ks = append(_ks, _k)
-		_vs[_k] = val(_k)
+	for k := range x {
+		keys = append(keys, k)
+		vals[k] = val(k)
 	}
 
-	sort2.SliceStable(_ks, func(i, j int) bool {
-		_ki := _ks[i]
-		_kj := _ks[j]
+	sort2.SliceStable(keys, func(i, j int) bool {
+		ki := keys[i]
+		kj := keys[j]
 
 		if sortedOrder == sort.SortedOrderAsc {
-			return _vs[_ki] < _vs[_kj]
+			return vals[ki] < vals[kj]
 		} else {
-			return _vs[_ki] > _vs[_kj]
+			return vals[ki] > vals[kj]
 		}
 	})
 
-	var _nvs []VT
-	for _, _k := range _ks {
-		_nvs = append(_nvs, _vs[_k])
+	var newVals []VT
+	for _, k := range keys {
+		newVals = append(newVals, vals[k])
 	}
 
-	return _ks, _nvs
+	return keys, newVals
 }

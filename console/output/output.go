@@ -24,8 +24,8 @@ func (m *MultilineText) CoverAll(sss ...[]string) {
 
 // Print 在第几行打印内容
 // line 从 1 开始
-// int 当前增加在第几行
-func (m *MultilineText) Print(line int, s string) {
+// return 内容所在行号
+func (m *MultilineText) Print(line int, s string) int {
 	m.Lock()
 	defer m.Unlock()
 
@@ -42,6 +42,8 @@ func (m *MultilineText) Print(line int, s string) {
 	} else {
 		m.content[line-1] = s
 	}
+
+	return line
 }
 
 func (m *MultilineText) PrintNext(s string) int {

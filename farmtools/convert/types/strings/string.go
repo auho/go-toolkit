@@ -1,7 +1,6 @@
 package strings
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 )
@@ -22,7 +21,7 @@ func FromAny(v any) (string, error) {
 	case float64:
 		newV = strconv.FormatFloat(_v, 'f', -1, 64)
 	default:
-		err = errors.New(fmt.Sprintf("convert string type error[%T %v]", v, v))
+		err = fmt.Errorf("convert string type error[%T %v]", v, v)
 	}
 
 	return newV, err

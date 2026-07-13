@@ -10,6 +10,8 @@ import (
 	"github.com/yudai/gojsondiff/formatter"
 )
 
+var re = regexp.MustCompile("(?m)^\x1b.+")
+
 type Differ struct {
 }
 
@@ -24,7 +26,6 @@ func (d *Differ) CompareAndHead(leftJson, rightJson []byte, line int) (string, e
 		return s, err
 	}
 
-	re := regexp.MustCompile("(?m)^\x1b.+")
 	newLines := re.FindAllString(s, -1)
 	if len(newLines) > line {
 		return strings.Join(newLines[0:line], "\n"), nil
