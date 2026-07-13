@@ -1,7 +1,7 @@
 package tests
 
 import (
-	"github.com/auho/go-toolkit/v2/farmtools/convert/beautify"
+	"github.com/auho/go-toolkit/v3/farmtools/convert/beautify"
 )
 
 // struct
