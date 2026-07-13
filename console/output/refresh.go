@@ -23,6 +23,7 @@ type Refresh struct {
 	currentLine      int
 	intervalDuration time.Duration
 	ticker           *time.Ticker
+	done             chan struct{}
 	contentGetter    func() ([]string, error)
 	lastRefreshTime  time.Time
 }
@@ -40,6 +41,7 @@ func NewRefresh(opts ...func(*Refresh)) *Refresh {
 
 	r.content = make([]string, 0)
 	r.ticker = time.NewTicker(r.intervalDuration)
+	r.done = make(chan struct{})
 	r.lastRefreshTime = time.Now()
 
 	return r
@@ -69,6 +71,10 @@ func (r *Refresh) Stop() {
 	}
 
 	r.flushContent()
+	if r.isInterval {
+		r.isInterval = false
+		close(r.done)
+	}
 	r.ticker.Stop()
 }
 
@@ -82,9 +88,11 @@ func (r *Refresh) refresh() error {
 	var content []string
 	var contentLen int
 	if r.contentGetter == nil {
+		r.Lock()
 		contentLen = len(r.content)
 		content = make([]string, contentLen)
 		copy(content, r.content)
+		r.Unlock()
 	} else {
 		content, err = r.contentGetter()
 		if err != nil {
@@ -127,6 +135,7 @@ func (r *Refresh) interval() {
 	}
 
 	r.isInterval = true
+	r.done = make(chan struct{})
 
 	go func() {
 		err := r.refresh()
@@ -135,20 +144,27 @@ func (r *Refresh) interval() {
 		}
 
 		for {
-			if _, ok := <-r.ticker.C; ok {
+			select {
+			case <-r.done:
+				return
+			case _, ok := <-r.ticker.C:
+				if !ok {
+					return
+				}
+
 				err = r.refresh()
 				if err != nil {
 					fmt.Printf("[Error] %s\n", err)
 				}
-			} else {
-				break
 			}
 		}
 	}()
 }
 
 func (r *Refresh) flushContent() {
+	r.Lock()
 	r.content = make([]string, 0)
+	r.Unlock()
 	r.currentLine = 0
 }
 

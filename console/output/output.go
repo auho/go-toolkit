@@ -1,6 +1,9 @@
 package output
 
+import "sync"
+
 type MultilineText struct {
+	sync.Mutex
 	content []string
 }
 
@@ -10,6 +13,9 @@ func NewMultilineText() *MultilineText {
 
 // CoverAll 覆盖全部内容
 func (m *MultilineText) CoverAll(sss ...[]string) {
+	m.Lock()
+	defer m.Unlock()
+
 	m.content = []string{}
 	for _, ss := range sss {
 		m.content = append(m.content, ss...)
@@ -20,6 +26,9 @@ func (m *MultilineText) CoverAll(sss ...[]string) {
 // line 从 1 开始
 // int 当前增加在第几行
 func (m *MultilineText) Print(line int, s string) {
+	m.Lock()
+	defer m.Unlock()
+
 	if line <= 0 {
 		line = 1
 	}
@@ -36,11 +45,20 @@ func (m *MultilineText) Print(line int, s string) {
 }
 
 func (m *MultilineText) PrintNext(s string) int {
+	m.Lock()
+	defer m.Unlock()
+
 	m.content = append(m.content, s)
 
 	return len(m.content)
 }
 
 func (m *MultilineText) Content() []string {
-	return m.content
+	m.Lock()
+	defer m.Unlock()
+
+	result := make([]string, len(m.content))
+	copy(result, m.content)
+
+	return result
 }
