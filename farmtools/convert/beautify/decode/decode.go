@@ -247,14 +247,14 @@ func (b *Beautify) symbolType(s string) string {
 func (b *Beautify) symbolPointer(s string) string {
 	return "*" + s
 }
-func (b *Beautify) isFigure(kind reflect.Kind) bool {
+func (b *Beautify) isNumeric(kind reflect.Kind) bool {
 	return (kind >= reflect.Int && kind <= reflect.Uint64) || (kind >= reflect.Float32 && kind <= reflect.Complex128)
 }
 
-func (b *Beautify) isIndirect(kind reflect.Kind) bool {
-	return b.isFigure(kind) || kind == reflect.Bool
+func (b *Beautify) isNumericOrBool(kind reflect.Kind) bool {
+	return b.isNumeric(kind) || kind == reflect.Bool
 }
 
 func (b *Beautify) isLiteral(kind reflect.Kind) bool {
-	return b.isIndirect(kind) || kind == reflect.String
+	return b.isNumericOrBool(kind) || kind == reflect.String
 }

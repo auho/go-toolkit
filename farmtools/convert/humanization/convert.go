@@ -9,16 +9,16 @@ const CObjectEmpty = "{}"
 const CBoolFalse = "false"
 const cBoolTrue = "true"
 
-func isFigure(kind reflect.Kind) bool {
+func isNumeric(kind reflect.Kind) bool {
 	return (kind >= reflect.Int && kind <= reflect.Uint64) || (kind >= reflect.Float32 && kind <= reflect.Complex128)
 }
 
-func isIndirect(kind reflect.Kind) bool {
-	return isFigure(kind) || kind == reflect.Bool
+func isNumericOrBool(kind reflect.Kind) bool {
+	return isNumeric(kind) || kind == reflect.Bool
 }
 
 func isLiteral(kind reflect.Kind) bool {
-	return isIndirect(kind) || kind == reflect.String
+	return isNumericOrBool(kind) || kind == reflect.String
 }
 
 func isArrayOrSlice(kind reflect.Kind) bool {

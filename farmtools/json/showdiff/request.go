@@ -1,6 +1,7 @@
 package showdiff
 
 import (
+	"fmt"
 	"io"
 	"net/http"
 )
@@ -42,6 +43,10 @@ func (u *Request) readBody(req1, req2 *http.Request) ([]byte, []byte, error) {
 		return nil, nil, err
 	}
 
+	if r1.StatusCode < 200 || r1.StatusCode >= 300 {
+		return nil, nil, fmt.Errorf("request 1 returned status %d", r1.StatusCode)
+	}
+
 	r2, err := _client.Do(req2)
 	if err != nil {
 		return nil, nil, err
@@ -52,6 +57,10 @@ func (u *Request) readBody(req1, req2 *http.Request) ([]byte, []byte, error) {
 	b2, err := io.ReadAll(r2.Body)
 	if err != nil {
 		return nil, nil, err
+	}
+
+	if r2.StatusCode < 200 || r2.StatusCode >= 300 {
+		return nil, nil, fmt.Errorf("request 2 returned status %d", r2.StatusCode)
 	}
 
 	return b1, b2, nil

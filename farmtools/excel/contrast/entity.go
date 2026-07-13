@@ -1,6 +1,7 @@
 package contrast
 
 import (
+	"errors"
 	"fmt"
 
 	"github.com/xuri/excelize/v2"
@@ -174,10 +175,15 @@ type Input struct {
 }
 
 func (i *Input) close() error {
-	_ = i.Base.Close()
-	_ = i.Compare.Close()
+	var err error
+	if i.Base != nil {
+		err = errors.Join(err, i.Base.Close())
+	}
+	if i.Compare != nil {
+		err = errors.Join(err, i.Compare.Close())
+	}
 
-	return nil
+	return err
 }
 
 func (i *Input) sheetRowsData(baseSheet, compareSheet string) (SheetData, error) {

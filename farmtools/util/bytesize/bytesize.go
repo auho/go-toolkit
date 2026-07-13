@@ -47,7 +47,7 @@ func (b ByteSize) String() string {
 	return fmt.Sprintf("%.2f %s", bf, suffixes[len(suffixes)-1])
 }
 
-func (b ByteSize) Bytes() int { return int(b) }
+func (b ByteSize) Bytes() int64 { return int64(b) }
 
 var multipliers = map[string]ByteSize{
 	"":    Byte,

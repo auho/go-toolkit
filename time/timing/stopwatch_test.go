@@ -7,7 +7,7 @@ import (
 )
 
 func TestOne(t *testing.T) {
-	d := NewDuration()
+	d := NewStopwatch()
 
 	d.Start()
 	d.Begin()
@@ -29,7 +29,7 @@ func TestOne(t *testing.T) {
 }
 
 func TestStringPretty(t *testing.T) {
-	d := NewDuration()
+	d := NewStopwatch()
 	d.Start()
 
 	fmt.Println(d.stringPretty(time.Second * 59))
