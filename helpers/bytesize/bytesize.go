@@ -35,11 +35,11 @@ const (
 
 var suffixes = []string{"KB", "MB", "GB", "TB", "PB"}
 
-func (b ByteSize) String() string {
-	if b < KB {
-		return fmt.Sprintf("%d bytes", b)
+func (b *ByteSize) String() string {
+	if *b < KB {
+		return fmt.Sprintf("%d bytes", *b)
 	}
-	bf := float64(b)
+	bf := float64(*b)
 	for _, s := range suffixes {
 		bf /= float64(siBase)
 		if bf < siBase {
@@ -49,7 +49,7 @@ func (b ByteSize) String() string {
 	return fmt.Sprintf("%.2f %s", bf, suffixes[len(suffixes)-1])
 }
 
-func (b ByteSize) Bytes() int64 { return int64(b) }
+func (b *ByteSize) Bytes() int64 { return int64(*b) }
 
 var multipliers = map[string]ByteSize{
 	"":    Byte,
@@ -66,7 +66,7 @@ var multipliers = map[string]ByteSize{
 	"pib": PiB,
 }
 
-var byteSizeRegexp = regexp.MustCompile("^([\\d\\.]+)\\s*([^\\d]*)$")
+var byteSizeRegexp = regexp.MustCompile(`^([\d\.]+)\s*([^\d]*)$`)
 
 var errParse = errors.New("could not parse ByteSize")
 

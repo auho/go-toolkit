@@ -4,25 +4,25 @@
 // When the goexperiment.arenas build tag is not set, it provides no-op implementations.
 package arena
 
-// ArenaWrapper is a no-op wrapper when arenas are disabled.
-type ArenaWrapper struct {
+// Wrapper is a no-op wrapper when arenas are disabled.
+type Wrapper struct {
 }
 
-// NewArenaWrapper creates a new ArenaWrapper.
-func NewArenaWrapper() ArenaWrapper {
-	return ArenaWrapper{}
+// NewWrapper creates a new ArenaWrapper.
+func NewWrapper() Wrapper {
+	return Wrapper{}
 }
 
 // Free is a no-op when arenas are disabled.
-func Free(_ ArenaWrapper) {
+func Free(_ Wrapper) {
 }
 
 // MakeSlice creates a new slice without arena allocation.
-func MakeSlice[T any](_ ArenaWrapper, l, c int) []T {
+func MakeSlice[T any](_ Wrapper, l, c int) []T {
 	return make([]T, l, c)
 }
 
 // AppendA appends to a slice without arena allocation.
-func AppendA[T any](data []T, v T, _ ArenaWrapper) []T {
+func AppendA[T any](data []T, v T, _ Wrapper) []T {
 	return append(data, v)
 }

@@ -38,8 +38,8 @@ func (s *Stopwatch) End() {
 
 // SegmentDuration returns the duration from the last Begin to End
 func (s *Stopwatch) SegmentDuration() time.Duration {
-	if s.endTime == (time.Time{}) {
-		return time.Now().Sub(s.beginTime)
+	if s.endTime.Equal(time.Time{}) {
+		return time.Since(s.beginTime)
 	} else {
 		return s.endTime.Sub(s.beginTime)
 	}
@@ -47,8 +47,8 @@ func (s *Stopwatch) SegmentDuration() time.Duration {
 
 // TotalDuration returns the duration from Start to Stop
 func (s *Stopwatch) TotalDuration() time.Duration {
-	if s.stopTime == (time.Time{}) {
-		return time.Now().Sub(s.startTime)
+	if s.stopTime.Equal(time.Time{}) {
+		return time.Since(s.startTime)
 	} else {
 		return s.stopTime.Sub(s.startTime)
 	}
@@ -71,23 +71,23 @@ func (s *Stopwatch) stringPretty(d time.Duration) string {
 func PrettyDuration(d time.Duration) string {
 	seconds := d.Seconds()
 	if seconds < 60 {
-		return fmt.Sprintf("%f 秒", seconds)
+		return fmt.Sprintf("%f seconds", seconds)
 	} else if seconds < 3600 {
 		m := int64(seconds / 60)
 		s := int64(seconds) % 60
 
-		return fmt.Sprintf("%d 分 %d 秒", m, s)
+		return fmt.Sprintf("%d minutes %d seconds", m, s)
 	} else if seconds < 86400 {
 		h := int64(seconds / 3600)
 		m := (int64(seconds) % 3600) / 60
 		s := int64(seconds) % 60
 
-		return fmt.Sprintf("%d 小时 %d 分 %d 秒", h, m, s)
+		return fmt.Sprintf("%d hours %d minutes %d seconds", h, m, s)
 	} else {
 		_d := int64(seconds / 86400)
 		h := (int64(seconds) % 86400) / 3600
 		m := (int64(seconds) % 3600) / 60
 
-		return fmt.Sprintf("%d 天 %d 小时 %d 分", _d, h, m)
+		return fmt.Sprintf("%d days %d hours %d minutes", _d, h, m)
 	}
 }

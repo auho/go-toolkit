@@ -3,6 +3,7 @@ package certificate
 import (
 	"crypto/tls"
 	"fmt"
+	"log"
 	"time"
 
 	"github.com/fatih/color"
@@ -24,7 +25,10 @@ func QuickCheckExpiry(domains []string, alarmDays int) {
 		}
 
 		cert := conn.ConnectionState().PeerCertificates[0]
-		conn.Close()
+		err = conn.Close()
+		if err != nil {
+			log.Printf("Error closing connection: %s\n", err)
+		}
 
 		color.Black(fmt.Sprintf("Domain: %s, %v\n", domain, cert.Subject))
 		color.Black(fmt.Sprintf("Expired: %s => %s\n", cert.NotBefore.Format(time.DateTime), cert.NotAfter.Format(time.DateTime)))
