@@ -16,27 +16,27 @@ func NewStopwatch() *Stopwatch {
 	return &Stopwatch{}
 }
 
-// Start 启动 Stopwatch
+// Start starts the stopwatch
 func (s *Stopwatch) Start() {
 	s.startTime = time.Now()
 }
 
-// Stop 停止 Stopwatch
+// Stop stops the stopwatch
 func (s *Stopwatch) Stop() {
 	s.stopTime = time.Now()
 }
 
-// Begin 开始一小段计时
+// Begin starts a segment timer
 func (s *Stopwatch) Begin() {
 	s.beginTime = time.Now()
 }
 
-// End 结束一小段计时
+// End ends the segment timer
 func (s *Stopwatch) End() {
 	s.endTime = time.Now()
 }
 
-// SegmentDuration 从上一个小段 Begin 到结束的时长
+// SegmentDuration returns the duration from the last Begin to End
 func (s *Stopwatch) SegmentDuration() time.Duration {
 	if s.endTime == (time.Time{}) {
 		return time.Now().Sub(s.beginTime)
@@ -45,7 +45,7 @@ func (s *Stopwatch) SegmentDuration() time.Duration {
 	}
 }
 
-// TotalDuration 从启动到停止的时长
+// TotalDuration returns the duration from Start to Stop
 func (s *Stopwatch) TotalDuration() time.Duration {
 	if s.stopTime == (time.Time{}) {
 		return time.Now().Sub(s.startTime)
@@ -54,12 +54,12 @@ func (s *Stopwatch) TotalDuration() time.Duration {
 	}
 }
 
-// TotalString 从启动到停止的时长
+// TotalString returns the total duration as a formatted string
 func (s *Stopwatch) TotalString() string {
 	return s.stringPretty(s.TotalDuration())
 }
 
-// SegmentString 从开始到结束的时长
+// SegmentString returns the segment duration as a formatted string
 func (s *Stopwatch) SegmentString() string {
 	return s.stringPretty(s.SegmentDuration())
 }
