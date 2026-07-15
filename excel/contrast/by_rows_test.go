@@ -19,6 +19,16 @@ func TestByRows_CompareFilePath(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
+	assertCatalog(t, _output.ret.catalog,
+		[]string{"Sheet5"},
+		[]string{"Sheet1", "Sheet2", "Sheet3", "Sheet4", "Sheet6"},
+		nil, nil)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet1", 5, 9, 0)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet2", 1, 0, 7)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet3", 11, 0, 1)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet4", 5, 0, 1)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet6", 20, 6, 0)
 }
 
 func TestByRows_CompareWithDefaultMapping(t *testing.T) {
@@ -35,6 +45,16 @@ func TestByRows_CompareWithDefaultMapping(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
+	assertCatalog(t, _output.ret.catalog,
+		[]string{"Sheet5"},
+		[]string{"Sheet1", "Sheet2", "Sheet3", "Sheet4", "Sheet6"},
+		nil, nil)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet1", 5, 9, 0)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet2", 1, 0, 7)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet3", 11, 0, 1)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet4", 5, 0, 1)
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet6", 20, 6, 0)
 }
 
 func TestByRows_CompareWithDefaultMappingIncludeExclude(t *testing.T) {
@@ -55,6 +75,13 @@ func TestByRows_CompareWithDefaultMappingIncludeExclude(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
+	assertCatalog(t, _output.ret.catalog,
+		nil,
+		[]string{"Sheet1"},
+		[]string{"Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6"},
+		[]string{"Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6"})
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet1", 5, 9, 0)
 }
 
 func TestByRows_CompareWithNameMapping(t *testing.T) {
@@ -76,6 +103,13 @@ func TestByRows_CompareWithNameMapping(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
+	assertCatalog(t, _output.ret.catalog,
+		nil,
+		[]string{"Sheet1"},
+		[]string{"Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6"},
+		[]string{"Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6"})
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet1", 5, 9, 0)
 }
 
 func TestByRows_CompareWithIndexMapping(t *testing.T) {
@@ -97,4 +131,30 @@ func TestByRows_CompareWithIndexMapping(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
+	assertCatalog(t, _output.ret.catalog,
+		nil,
+		[]string{"Sheet1"},
+		[]string{"Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6"},
+		[]string{"Sheet2", "Sheet3", "Sheet4", "Sheet5", "Sheet6"})
+	assertByRowsSheet(t, _output.ret.sheets, "Sheet1", 5, 9, 0)
+}
+
+func assertByRowsSheet(t *testing.T, sheets []ByRowsSheetResult, name string, modified, added, deleted int) {
+	t.Helper()
+	for _, sheet := range sheets {
+		if sheet.sheetName == name {
+			if len(sheet.rows.modified) != modified {
+				t.Fatalf("sheet %s modifiedRows: expected %d, got %d", name, modified, len(sheet.rows.modified))
+			}
+			if len(sheet.rows.added) != added {
+				t.Fatalf("sheet %s addedRows: expected %d, got %d", name, added, len(sheet.rows.added))
+			}
+			if len(sheet.rows.deleted) != deleted {
+				t.Fatalf("sheet %s deletedRows: expected %d, got %d", name, deleted, len(sheet.rows.deleted))
+			}
+			return
+		}
+	}
+	t.Fatalf("sheet %s not found in results", name)
 }

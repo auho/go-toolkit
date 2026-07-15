@@ -103,7 +103,7 @@ func TestRefreshFlushContent(t *testing.T) {
 	}
 }
 
-func TestRefreshInheritsMultilineText(t *testing.T) {
+func TestRefreshInheritsBuffer(t *testing.T) {
 	t.Run("Print", func(t *testing.T) {
 		r := NewRefresh()
 		r.Print(1, "hello")

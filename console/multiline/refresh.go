@@ -21,9 +21,9 @@ func WithInterval(d time.Duration) func(*Refresh) {
 }
 
 // Refresh manages periodic terminal output with ANSI cursor control.
-// It embeds MultilineText for content management and supports dynamic content via WithContent.
+// It embeds Buffer for content management and supports dynamic content via WithContent.
 type Refresh struct {
-	MultilineText
+	Buffer
 	isInterval       bool
 	currentLine      int
 	intervalDuration time.Duration
