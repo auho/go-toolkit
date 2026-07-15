@@ -1,0 +1,36 @@
+package parse
+
+import (
+	"fmt"
+	"testing"
+)
+
+func TestSplitToSliceString(t *testing.T) {
+	s := `1,2,3,"4","5",""`
+
+	ss, err := SplitToSliceString(s, ",")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(ss) != 6 {
+		t.Error("len")
+	}
+
+	fmt.Println(ss)
+}
+
+func TestSpiltToSliceInt(t *testing.T) {
+	s := `1,2,3,4,5,`
+
+	ss, err := SplitToSliceInt(s, ",")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(ss) != 6 {
+		t.Error("len")
+	}
+
+	fmt.Println(ss)
+}
