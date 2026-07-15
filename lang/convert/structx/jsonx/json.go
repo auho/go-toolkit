@@ -3,7 +3,7 @@ package jsonx
 import (
 	"encoding/json"
 
-	"github.com/auho/go-toolkit/v3/lang/convert/structs/mapx"
+	"github.com/auho/go-toolkit/v3/lang/convert/structx/mapx"
 )
 
 // JsonToStruct converts a JSON string to a struct.

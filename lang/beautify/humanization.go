@@ -1,15 +1,15 @@
 package beautify
 
-var _ Beautifier = (*Humanization)(nil)
+var _ Mode = (*Humanization)(nil)
 
-// Humanization implements Beautifier for human-readable output where string values are quoted.
+// Humanization implements Mode for human-readable output where string values are quoted.
 // It is identical to Json except that StringValue wraps the value in double quotes.
 type Humanization struct {
 }
 
 // Convert transforms an arbitrary Go value into a human-readable string representation.
 func Convert(a any) string {
-	return NewBeautify(&Humanization{}).Decode(a)
+	return NewFormatter(&Humanization{}).Format(a)
 }
 
 func (h *Humanization) Key(s string) string {
@@ -74,6 +74,12 @@ func (h *Humanization) MapEnd() string {
 
 func (h *Humanization) MapKey(s string) string {
 	return h.Key(s)
+}
+
+// MapKeyLiteral returns the literal value as-is, without additional quoting.
+// String values are already quoted by StringValue; numeric/bool values remain unquoted.
+func (h *Humanization) MapKeyLiteral(s string) string {
+	return s
 }
 
 func (h *Humanization) MapValue(s string) string {

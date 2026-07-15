@@ -1,4 +1,4 @@
-package floats
+package floatx
 
 import (
 	"fmt"

@@ -3,7 +3,7 @@ package parse
 import (
 	"strings"
 
-	"github.com/auho/go-toolkit/v3/lang/convert/ints"
+	"github.com/auho/go-toolkit/v3/lang/convert/intx"
 	"github.com/auho/go-toolkit/v3/lang/convert/stringx"
 )
 
@@ -15,7 +15,7 @@ func SplitToSliceString(from string, sep string) ([]string, error) {
 
 func SplitToSliceInt(from string, sep string) ([]int, error) {
 	return spiltToSliceAny(from, sep, func(v any) (int, error) {
-		return ints.FromAny(v)
+		return intx.FromAny(v)
 	})
 }
 

@@ -1,14 +1,14 @@
 package beautify
 
-var _ Beautifier = (*Json)(nil)
+var _ Mode = (*Json)(nil)
 
-// Json implements Beautifier for JSON-like output (compact, single-line formatting).
+// Json implements Mode for JSON-like output (compact, single-line formatting).
 type Json struct {
 }
 
-// NewJson creates a new Beautify decoder with JSON-style formatting.
-func NewJson() *Beautify {
-	return NewBeautify(&Json{})
+// NewJson creates a new Formatter with JSON-style formatting.
+func NewJson() *Formatter {
+	return NewFormatter(&Json{})
 }
 
 func (j *Json) Key(s string) string {
@@ -72,6 +72,10 @@ func (j *Json) MapEnd() string {
 }
 
 func (j *Json) MapKey(s string) string {
+	return j.Key(s)
+}
+
+func (j *Json) MapKeyLiteral(s string) string {
 	return j.Key(s)
 }
 

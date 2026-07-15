@@ -3,7 +3,7 @@ package parse
 import (
 	"encoding/json"
 
-	"github.com/auho/go-toolkit/v3/lang/convert/ints"
+	"github.com/auho/go-toolkit/v3/lang/convert/intx"
 	"github.com/auho/go-toolkit/v3/lang/convert/stringx"
 )
 
@@ -15,7 +15,7 @@ func JsonToSliceString(from string) ([]string, error) {
 
 func JsonToSliceInt(from string) ([]int, error) {
 	return jsonToSliceAny(from, func(v any) (int, error) {
-		return ints.FromAny(v)
+		return intx.FromAny(v)
 	})
 }
 

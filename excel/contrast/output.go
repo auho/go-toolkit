@@ -20,6 +20,12 @@ func (o *output) setCatalogResult(f *excelize.File, ret CatalogResult) error {
 		return fmt.Errorf("NewSheet[%s]: %v", sheetName, err)
 	}
 
+	// Remove the default "Sheet1" created by excelize.NewFile to ensure
+	// __CATALOG__ is the first sheet in the output file
+	if err = f.DeleteSheet("Sheet1"); err != nil {
+		return fmt.Errorf("DeleteSheet: %w", err)
+	}
+
 	var rowIndex int
 
 	// unchanged

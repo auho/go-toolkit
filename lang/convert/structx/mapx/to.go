@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"reflect"
 
-	"github.com/auho/go-toolkit/v3/lang/convert/floats"
-	"github.com/auho/go-toolkit/v3/lang/convert/ints"
+	"github.com/auho/go-toolkit/v3/lang/convert/floatx"
+	"github.com/auho/go-toolkit/v3/lang/convert/intx"
 	"github.com/auho/go-toolkit/v3/lang/convert/stringx"
-	"github.com/auho/go-toolkit/v3/lang/convert/structs"
+	"github.com/auho/go-toolkit/v3/lang/convert/structx"
 )
 
 // MapToStruct convert string any map to any struct
@@ -58,15 +58,15 @@ func MapToStruct(s any, from map[string]any) (err error) {
 		if v, ok := from[fieldName]; ok {
 			switch fieldType {
 			case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-				err = errors.Join(err, ints.FromAnyToRef(fieldRef, v))
+				err = errors.Join(err, intx.FromAnyToRef(fieldRef, v))
 			case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-				err = errors.Join(err, ints.FromAnyUintToRef(fieldRef, v))
+				err = errors.Join(err, intx.FromAnyUintToRef(fieldRef, v))
 			case reflect.Float32, reflect.Float64:
-				err = errors.Join(err, floats.FromAnyToRef(fieldRef, v))
+				err = errors.Join(err, floatx.FromAnyToRef(fieldRef, v))
 			case reflect.String:
 				err = errors.Join(err, stringx.FromAnyToRef(fieldRef, v))
 			case reflect.Struct:
-				err = errors.Join(err, structs.FromAnyToRef(fieldRef, v))
+				err = errors.Join(err, structx.FromAnyToRef(fieldRef, v))
 			default:
 				err = errors.Join(err, fmt.Errorf("unknown type %s[%T %v]", fieldType.String(), v, v))
 			}

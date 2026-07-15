@@ -132,5 +132,5 @@ var _struct = structType{
 	chanMultiPtr1: make(chan anyMultiPtr1),
 }
 
-// var _decoder = beautify.NewJson()
-var _decoder = beautify.NewOutput()
+// var _formatter = beautify.NewJson()
+var _formatter = beautify.NewMultiline()

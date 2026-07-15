@@ -6,8 +6,8 @@ import (
 	"github.com/auho/go-toolkit/v3/lang/beautify"
 )
 
-var _humanizationDecoder = beautify.NewBeautify(&beautify.Humanization{})
+var _humanizationFormatter = beautify.NewFormatter(&beautify.Humanization{})
 
 func _humanizationFormat(v reflect.Value) string {
-	return _humanizationDecoder.Decode(v.Interface())
+	return _humanizationFormatter.Format(v.Interface())
 }
